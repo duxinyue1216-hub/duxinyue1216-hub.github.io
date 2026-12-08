@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chloe Chan — Marketing &amp; Consumer Insights</title>
+<meta name="description" content="Chloe Chan — MSc in Marketing candidate at HKU Business School. Digital campaigns, consumer insights and brand strategy. Previously L'Oréal, HSBC and Ogilvy.">
+<meta property="og:title" content="Chloe Chan — Marketing &amp; Consumer Insights">
+<meta property="og:description" content="MSc in Marketing candidate at HKU Business School. Digital campaigns, consumer insights and brand strategy.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317324d'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' fill='%23ffffff' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#14181d;
+    --muted:#5b6570;
+    --faint:#8b949e;
+    --line:#e6e8eb;
+    --line-soft:#f0f2f4;
+    --accent:#17324d;
+    --accent-soft:#edf4f5;
+    --bg:#ffffff;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  a:hover{color:var(--accent);}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+
+  /* top bar */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;}
+  .brand{font-size:14px;font-weight:600;letter-spacing:.01em;}
+  .nav{display:flex;gap:26px;font-size:13px;color:var(--muted);}
+  .nav a:hover{color:var(--accent);}
+
+  /* hero */
+  .hero{padding:64px 0 48px;border-bottom:1px solid var(--line);}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:48px;align-items:start;}
+  h1{
+    margin:0;
+    font-size:46px;
+    line-height:1.05;
+    letter-spacing:-.025em;
+    font-weight:600;
+  }
+  .role{margin:14px 0 0;font-size:15px;color:var(--muted);}
+  .role span{color:var(--faint);padding:0 7px;}
+  .lede{margin:22px 0 0;font-size:15.5px;color:#2c333a;max-width:56ch;}
+  .contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;font-size:13.5px;color:var(--muted);}
+  .contact a{border-bottom:1px solid var(--line);padding-bottom:1px;overflow-wrap:anywhere;}
+  .contact a:hover{border-color:var(--accent);}
+  .photo{
+    width:176px;height:176px;border-radius:10px;object-fit:cover;object-position:50% 22%;
+    display:block;border:1px solid var(--line);filter:saturate(.97);
+  }
+  .photo-note{margin:10px 0 0;font-size:11.5px;color:var(--faint);}
+
+  /* body layout */
+  .body-grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:56px;padding:52px 0 0;}
+
+  section{margin-bottom:46px;}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;}
+  .sec-num{font-size:11px;color:var(--faint);letter-spacing:.1em;font-variant-numeric:tabular-nums;}
+  h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .sec-rule{flex:1;height:1px;background:var(--line);}
+
+  /* timeline */
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:4px;top:8px;bottom:10px;width:1px;background:var(--line);}
+  .job{position:relative;margin-bottom:30px;}
+  .job:last-child{margin-bottom:0;}
+  .job::before{
+    content:"";position:absolute;left:-22px;top:7px;width:9px;height:9px;border-radius:50%;
+    background:#fff;border:1.5px solid var(--accent);
+  }
+  .job-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;}
+  .job-title{font-size:15.5px;font-weight:600;letter-spacing:-.01em;}
+  .job-org{color:var(--muted);font-weight:400;}
+  .job-date{font-size:12.5px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .job-sub{font-size:13px;color:var(--muted);margin-top:3px;}
+  ul.pts{margin:11px 0 0;padding:0;list-style:none;}
+  ul.pts li{position:relative;padding-left:15px;font-size:14px;color:#333b43;margin-bottom:6px;}
+  ul.pts li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:1px;background:#b9c0c7;}
+  ul.pts li:last-child{margin-bottom:0;}
+  b.k{font-weight:600;color:var(--ink);}
+
+  /* project cards */
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .card{
+    border:1px solid var(--line);border-radius:10px;padding:18px 20px;
+    transition:border-color .18s ease,transform .18s ease;
+  }
+  .card:hover{border-color:#c8d2da;transform:translateY(-1px);}
+  .card h3{margin:0;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;}
+  .card .kicker{font-size:11.5px;color:var(--faint);margin-top:3px;}
+  .card p{margin:10px 0 0;font-size:13.5px;color:#3a434c;}
+  .card .tag{
+    display:inline-block;margin-top:12px;font-size:11px;color:var(--accent);
+    background:var(--accent-soft);border-radius:4px;padding:3px 8px;
+  }
+
+  /* aside */
+  aside .block{margin-bottom:34px;}
+  aside h3{
+    margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--faint);
+  }
+  .edu-item{margin-bottom:16px;}
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-item .school{font-size:14px;font-weight:600;}
+  .edu-item .deg{font-size:13.5px;color:var(--muted);margin-top:2px;}
+  .edu-item .yr{font-size:12px;color:var(--faint);margin-top:2px;}
+  .skill-group{margin-bottom:14px;}
+  .skill-group:last-child{margin-bottom:0;}
+  .skill-group .label{font-size:12px;color:var(--faint);margin-bottom:5px;}
+  .skill-group .items{font-size:13.5px;color:#333b43;}
+  .list-plain{margin:0;padding:0;list-style:none;font-size:13.5px;color:#333b43;}
+  .list-plain li{padding:5px 0;border-bottom:1px solid var(--line-soft);}
+  .list-plain li:last-child{border-bottom:0;}
+  .list-plain .yr{color:var(--faint);font-size:12px;}
+  .interests{font-size:13.5px;color:var(--muted);line-height:1.9;}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);margin-top:8px;padding:30px 0 56px;}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--faint);}
+  .foot-links{display:flex;gap:18px;}
+  .btn{
+    display:inline-block;border:1px solid var(--line);border-radius:7px;padding:7px 14px;
+    font-size:12.5px;color:var(--muted);cursor:pointer;background:none;font-family:inherit;
+    transition:border-color .18s ease,color .18s ease;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  @media (max-width:880px){
+    .hero{padding:44px 0 36px;}
+    .hero-grid{grid-template-columns:minmax(0,1fr) 128px;gap:24px;}
+    h1{font-size:34px;}
+    .photo{width:128px;height:128px;}
+    .body-grid{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px;}
+    .cards{grid-template-columns:minmax(0,1fr);}
+    .nav{display:none;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px;}
+    .hero-grid{grid-template-columns:minmax(0,1fr);}
+    .photo{width:112px;height:112px;margin-top:24px;}
+    h1{font-size:30px;}
+  }
+
+  @media print{
+    .topbar,.btn{display:none;}
+    body{font-size:11pt;}
+    .hero{padding:0 0 24px;}
+    .body-grid{display:block;padding-top:20px;}
+    section{break-inside:avoid;margin-bottom:24px;}
+    .card{break-inside:avoid;}
+    a{border:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">Chloe Chan</div>
+    <nav class="nav">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="mailto:chloe.chan.marketing@hku.com">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Chloe Chan</h1>
+      <p class="role">MSc in Marketing Candidate<span>·</span>Digital Marketing<span>·</span>Consumer Insights<span>·</span>Brand Strategy</p>
+      <p class="lede">Marketing postgraduate trained at The University of Hong Kong and The Hong Kong University of Science and Technology. I move between analytics and storytelling — survey design, dashboards and social listening on one side; bilingual copy, short-form video and photography on the other.</p>
+      <div class="contact">
+        <a href="mailto:chloe.chan.marketing@hku.com">chloe.chan.marketing@hku.com</a>
+        <a href="https://linkedin.com/in/chloe-chan-marketing-demo">linkedin.com/in/chloe-chan-marketing-demo</a>
+        <span>Hong Kong SAR</span>
+        <span>+852 5123 4567</span>
+      </div>
+    </div>
+    <div>
+      <img class="photo" src="photo.jpg" alt="Portrait of Chloe Chan" width="176" height="176">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="body-grid">
+
+    <div class="main-col">
+
+      <section id="experience">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2>Experience</h2>
+          <span class="sec-rule"></span>
+        </div>
+
+        <div class="tl">
+          <article class="job">
+            <div class="job-top">
+              <div class="job-title">Marketing Intern <span class="job-org">— L'Oréal Hong Kong</span></div>
+              <div class="job-date">Jun – Aug 2025</div>
+            </div>
+            <div class="job-sub">Consumer Products Division · Hong Kong SAR</div>
+            <ul class="pts">
+              <li>Supported integrated campaigns across Instagram, YouTube, TikTok and retail channels; analysed weekly sales and media performance from <b class="k">80+ retail locations</b>.</li>
+              <li>Coordinated product seeding with <b class="k">35 micro-influencers</b> and tracked reach, engagement and earned content.</li>
+              <li>Helped deliver a product launch that generated <b class="k">1.2M social impressions</b> and exceeded its engagement target by <b class="k">24%</b>.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <div class="job-title">Digital Marketing Intern <span class="job-org">— HSBC Hong Kong</span></div>
+              <div class="job-date">Jun – Aug 2024</div>
+            </div>
+            <div class="job-sub">Wealth and Personal Banking · Hong Kong SAR</div>
+            <ul class="pts">
+              <li>Built weekly dashboards covering impressions, click-through rates, conversion rates and cost per acquisition for youth acquisition campaigns.</li>
+              <li>Supported A/B tests on email subject lines and landing-page calls to action; the winning email lifted open rate by <b class="k">11%</b> and click-through by <b class="k">7%</b>.</li>
+              <li>Analysed <b class="k">1,500+ survey responses</b> and summarised customer pain points for the digital product team.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <div class="job-title">Account Management Intern <span class="job-org">— Ogilvy Hong Kong</span></div>
+              <div class="job-date">Jun – Aug 2023</div>
+            </div>
+            <div class="job-sub">Consumer and hospitality clients · Hong Kong SAR</div>
+            <ul class="pts">
+              <li>Prepared competitor reviews, audience profiles, creative briefs and post-campaign reports.</li>
+              <li>Monitored online conversations and translated cultural trends into weekly social-listening summaries.</li>
+              <li>Presented a Gen Z content proposal; two recommended formats were incorporated into the final campaign plan.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <div class="job-title">Social Media &amp; Community Assistant <span class="job-org">— Harbour &amp; Pine Coffee</span></div>
+              <div class="job-date">Sep 2022 – May 2023</div>
+            </div>
+            <div class="job-sub">Part-time · Hong Kong SAR</div>
+            <ul class="pts">
+              <li>Planned bilingual Instagram and Xiaohongshu content, growing Instagram followers from <b class="k">2,800 to 4,600</b> in eight months.</li>
+              <li>Launched a user-generated-content campaign that attracted <b class="k">170+ customer posts</b> and organised two community events for 120+ participants.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2>Selected projects</h2>
+          <span class="sec-rule"></span>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Hong Kong Sustainable Fashion Consumer Study</h3>
+            <div class="kicker">Team lead · HKU Marketing Analytics Project · 2026</div>
+            <p>Designed a bilingual survey with 420 valid responses and ran factor, cluster and regression analysis in SPSS. Identified four consumer segments and recommended differentiated messages, channels and offers.</p>
+            <span class="tag">SPSS · segmentation</span>
+          </div>
+
+          <div class="card">
+            <h3>&ldquo;Hidden Hong Kong&rdquo; Content Campaign</h3>
+            <div class="kicker">Personal creative project · 2023 – present</div>
+            <p>Built a bilingual neighbourhood and street-photography account to 6,800+ organic followers, producing 90+ short videos and photo stories about the city's quieter corners.</p>
+            <span class="tag">Photography · short-form video</span>
+          </div>
+
+          <div class="card">
+            <h3>Gen Z Beauty Trends Dashboard</h3>
+            <div class="kicker">Independent analytics project · 2025</div>
+            <p>Cleaned publicly available social engagement data and built a Tableau dashboard comparing beauty topics, formats and engagement patterns, then translated it into a three-month content strategy.</p>
+            <span class="tag">Tableau · social data</span>
+          </div>
+
+          <div class="card">
+            <h3>Sustainable Fashion Start-up Consultancy</h3>
+            <div class="kicker">Course consulting project · HKU Business School · 2025</div>
+            <p>Segmented Gen Z customers for a sustainable fashion start-up and proposed a creator-led campaign projected to reduce acquisition cost by 18%.</p>
+            <span class="tag">Gen Z · campaign design</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="leadership">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2>Leadership &amp; community</h2>
+          <span class="sec-rule"></span>
+        </div>
+
+        <div class="tl">
+          <article class="job">
+            <div class="job-top">
+              <div class="job-title">Vice President, External Relations <span class="job-org">— HKU Marketing Society</span></div>
+              <div class="job-date">2025 – 2026</div>
+            </div>
+            <ul class="pts">
+              <li>Led a six-member team, developed industry partnerships and delivered four events attended by <b class="k">300+ students</b>.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <div class="job-title">Volunteer Communications Assistant <span class="job-org">— InspiringHK Sports Foundation</span></div>
+              <div class="job-date">2024 – present</div>
+            </div>
+            <ul class="pts">
+              <li>Photographs community programmes and creates bilingual participant stories and social media content.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <div class="job-title">Marketing Officer <span class="job-org">— HKUST Business Students' Union</span></div>
+              <div class="job-date">2022 – 2023</div>
+            </div>
+            <ul class="pts">
+              <li>Managed campaign materials for student events and career workshops, helping increase registrations by <b class="k">30%</b>.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <div class="job-title">Project Member <span class="job-org">— Enactus HKUST</span></div>
+              <div class="job-date">2021 – 2022</div>
+            </div>
+            <ul class="pts">
+              <li>Created Cantonese social media guides and introductory digital-marketing workshops for neighbourhood retailers.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+    <aside>
+      <div class="block" id="education">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="school">The University of Hong Kong</div>
+          <div class="deg">MSc in Marketing, HKU Business School</div>
+          <div class="yr">Sep 2025 – Aug 2026 (expected) · Hong Kong SAR</div>
+          <div class="deg" style="font-size:13px;margin-top:6px;">Focus: digital marketing, consumer insights, marketing analytics, CRM and brand management. MSc Entrance Scholarship.</div>
+        </div>
+        <div class="edu-item">
+          <div class="school">The Hong Kong University of Science and Technology</div>
+          <div class="deg">BBA in Management, minor in Marketing</div>
+          <div class="yr">Sep 2021 – Jun 2025 · CGA 3.65 / 4.30</div>
+          <div class="deg" style="font-size:13px;margin-top:6px;">Dean's List 2022–23 and 2023–24. Exchange at Copenhagen Business School, Jan–May 2024.</div>
+        </div>
+      </div>
+
+      <div class="block" id="skills">
+        <h3>Skills</h3>
+        <div class="skill-group">
+          <div class="label">Marketing &amp; analytics</div>
+          <div class="items">Campaign planning · CRM · GA4 · Excel · Power BI · Tableau · SPSS · SQL</div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Creative &amp; research</div>
+          <div class="items">Canva · Figma · Photoshop · Qualtrics · social listening · photography · short-form video</div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Languages</div>
+          <div class="items">Cantonese (native) · English (professional) · Mandarin (professional)</div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Certifications</h3>
+        <ul class="list-plain">
+          <li>Google Analytics Certification <span class="yr">· 2025</span></li>
+          <li>Meta Certified Digital Marketing Associate <span class="yr">· 2025</span></li>
+          <li>HubSpot Content Marketing <span class="yr">· 2024</span></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Awards</h3>
+        <ul class="list-plain">
+          <li>HKU Business School MSc Entrance Scholarship <span class="yr">· 2025</span></li>
+          <li>HKUST Marketing Case Competition, first runner-up <span class="yr">· 2024</span></li>
+          <li>HKUST Dean's List <span class="yr">· 2022–24</span></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Interests</h3>
+        <div class="interests">Street photography · trail running · specialty coffee · sustainable fashion · travel journaling · independent bookstores</div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>Chloe Chan · Hong Kong SAR</div>
+    <div class="foot-links">
+      <a href="mailto:chloe.chan.marketing@hku.com">Email</a>
+      <a href="https://linkedin.com/in/chloe-chan-marketing-demo">LinkedIn</a>
+      <button class="btn" onclick="window.print()">Print / save as PDF</button>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

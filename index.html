@@ -1,176 +1,216 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chloe Chan — Marketing &amp; Consumer Insights</title>
-<meta name="description" content="Chloe Chan — MSc in Marketing candidate at HKU Business School. Digital campaigns, consumer insights and brand strategy. Previously L'Oréal, HSBC and Ogilvy.">
-<meta property="og:title" content="Chloe Chan — Marketing &amp; Consumer Insights">
-<meta property="og:description" content="MSc in Marketing candidate at HKU Business School. Digital campaigns, consumer insights and brand strategy.">
+<title>杜昕悦 — 人力资源管理 · 项目管理</title>
+<meta name="description" content="杜昕悦，澳门科技大学商学学士（甲等荣誉毕业），香港大学市场营销理学硕士（2026 入学）。实习经历覆盖人力资源管理、采购与合同管理、合规与市场调研。">
+<meta property="og:title" content="杜昕悦 — 人力资源管理 · 项目管理">
+<meta property="og:description" content="商学学士（甲等荣誉）· 香港大学市场营销硕士 2026。人力资源、采购合规与项目支持方向。">
 <meta property="og:type" content="profile">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317324d'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' fill='%23ffffff' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B8DB8'/%3E%3Ctext x='16' y='22' font-family='PingFang SC,Helvetica,Arial' font-size='15' fill='%23ffffff' text-anchor='middle'%3E杜%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className += ' js';</script>
 <style>
   :root{
-    --ink:#14181d;
-    --muted:#5b6570;
-    --faint:#8b949e;
-    --line:#e6e8eb;
-    --line-soft:#f0f2f4;
-    --accent:#17324d;
-    --accent-soft:#edf4f5;
-    --bg:#ffffff;
-    --max:1080px;
+    --ink:#22303B;
+    --muted:#71828F;
+    --faint:#94A5B2;
+    --line:#E9EFF4;
+    --line-soft:#F1F6FA;
+    --surface:#F5F9FC;
+    --accent:#5B8DB8;
+    --accent-deep:#3D6E96;
+    --accent-soft:#EAF3FA;
+    --accent-mid:#9FC4DF;
+    --max:1100px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
-    font-size:15px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
+    margin:0;background:#fff;color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
   }
   a{color:inherit;text-decoration:none;}
-  a:hover{color:var(--accent);}
-
+  a:hover{color:var(--accent-deep);}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
 
-  /* top bar */
-  .topbar{
-    position:sticky;top:0;z-index:20;
-    background:rgba(255,255,255,.88);
-    backdrop-filter:saturate(180%) blur(12px);
-    border-bottom:1px solid var(--line);
-  }
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;}
-  .brand{font-size:14px;font-weight:600;letter-spacing:.01em;}
-  .nav{display:flex;gap:26px;font-size:13px;color:var(--muted);}
-  .nav a:hover{color:var(--accent);}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;}
+  .brand{font-size:14.5px;font-weight:600;letter-spacing:.06em;}
+  .nav{display:flex;gap:26px;font-size:13.5px;color:var(--muted);}
+  .nav a{position:relative;padding-bottom:2px;}
+  .nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .22s ease;}
+  .nav a:hover::after{width:100%;}
 
-  /* hero */
-  .hero{padding:64px 0 48px;border-bottom:1px solid var(--line);}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:48px;align-items:start;}
-  h1{
-    margin:0;
-    font-size:46px;
-    line-height:1.05;
-    letter-spacing:-.025em;
-    font-weight:600;
+  .layout{display:grid;grid-template-columns:minmax(0,0.78fr) minmax(0,1.62fr);gap:0;align-items:stretch;max-width:var(--max);margin:0 auto;}
+  .side{
+    background:var(--surface);border-right:1px solid var(--line);
+    padding:40px 28px 56px;align-self:stretch;
   }
-  .role{margin:14px 0 0;font-size:15px;color:var(--muted);}
-  .role span{color:var(--faint);padding:0 7px;}
-  .lede{margin:22px 0 0;font-size:15.5px;color:#2c333a;max-width:56ch;}
-  .contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;font-size:13.5px;color:var(--muted);}
-  .contact a{border-bottom:1px solid var(--line);padding-bottom:1px;overflow-wrap:anywhere;}
-  .contact a:hover{border-color:var(--accent);}
-  .photo{
-    width:176px;height:176px;border-radius:10px;object-fit:cover;object-position:50% 22%;
-    display:block;border:1px solid var(--line);filter:saturate(.97);
+  .main{padding:40px 28px 64px 44px;min-width:0;}
+
+  .portrait{width:100%;max-width:210px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;display:block;border:1px solid #E2ECF4;}
+  .name{font-size:23px;font-weight:600;letter-spacing:.04em;margin:18px 0 0;}
+  .tagline{font-size:12.5px;color:var(--muted);line-height:1.85;margin:6px 0 0;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .chip{font-size:11px;color:var(--accent-deep);background:#E4EFF8;border-radius:99px;padding:3px 10px;}
+
+  .side-block{margin-top:26px;}
+  .side-title{font-size:11px;color:var(--faint);letter-spacing:.16em;margin-bottom:10px;}
+  .edu{margin-bottom:14px;}
+  .edu:last-child{margin-bottom:0;}
+  .edu .school{font-size:13.5px;font-weight:600;}
+  .edu .deg{font-size:12.5px;color:#3B4A56;margin-top:2px;}
+  .edu .meta{font-size:11px;color:var(--faint);margin-top:2px;font-variant-numeric:tabular-nums;}
+  .plain{font-size:12.5px;color:#3B4A56;line-height:1.95;}
+  .plain .dot-sep{color:#C6D5E0;padding:0 5px;}
+
+  .contact-line{font-size:12.5px;color:#3B4A56;word-break:break-all;}
+  .contact-line a{border-bottom:1px solid var(--line);padding-bottom:1px;}
+
+  .sec{margin-bottom:44px;scroll-margin-top:74px;}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .sec-head h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--accent-deep);}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);}
+  .sec-head .idx{font-size:11px;color:#C6D5E0;font-variant-numeric:tabular-nums;}
+
+  .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .metric{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:#fff;transition:border-color .2s ease,transform .2s ease;}
+  .metric:hover{border-color:#CFE0ED;transform:translateY(-2px);}
+  .metric .label{font-size:11.5px;color:var(--muted);}
+  .metric .value{font-size:25px;font-weight:600;letter-spacing:-.01em;margin-top:2px;font-variant-numeric:tabular-nums;}
+  .metric .value .unit{font-size:13px;color:var(--accent);margin-left:1px;}
+  .metric .caption{font-size:10.5px;color:var(--faint);margin-top:8px;}
+
+  .bars{display:flex;align-items:flex-end;gap:5px;height:38px;margin-top:12px;}
+  .bars i{flex:1;background:var(--accent-soft);border-radius:2px 2px 0 0;display:block;transform-origin:bottom;}
+  .bars i.hi{background:var(--accent);}
+  .bars i.mid{background:var(--accent-mid);}
+
+  .dots{display:flex;gap:4px;margin-top:14px;}
+  .dots i{width:9px;height:9px;border-radius:2px;background:#D6E6F2;display:block;}
+  .dots i.on{background:var(--accent);}
+
+  .segs{display:flex;gap:3px;height:9px;margin-top:16px;}
+  .segs i{display:block;border-radius:2px;transform-origin:left;}
+  .segs i.a{background:var(--accent);flex:50;}
+  .segs i.b{background:var(--accent-mid);flex:6;}
+  .seg-legend{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:7px;}
+
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:4px;}
+  .flow .step{flex:1;min-width:0;text-align:center;}
+  .flow .step .box{
+    border-radius:8px;padding:9px 4px;font-size:12px;color:var(--accent-deep);
+    background:var(--accent-soft);transition:background .3s ease,color .3s ease;
   }
-  .photo-note{margin:10px 0 0;font-size:11.5px;color:var(--faint);}
+  .flow .step:nth-child(1) .box{background:#F2F8FC;}
+  .flow .step:nth-child(3) .box{background:#E7F1F9;}
+  .flow .step:nth-child(5) .box{background:#D8E8F4;}
+  .flow .step:nth-child(7) .box{background:#BBD5E8;color:#2E5C80;}
+  .flow .step:nth-child(9) .box{background:var(--accent);color:#fff;}
+  .flow .arrow{width:14px;display:flex;align-items:center;justify-content:center;color:#C6DBEA;font-size:11px;flex:none;}
+  .flow-note{font-size:11px;color:var(--faint);margin-top:9px;}
 
-  /* body layout */
-  .body-grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:56px;padding:52px 0 0;}
-
-  section{margin-bottom:46px;}
-  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;}
-  .sec-num{font-size:11px;color:var(--faint);letter-spacing:.1em;font-variant-numeric:tabular-nums;}
-  h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
-  .sec-rule{flex:1;height:1px;background:var(--line);}
-
-  /* timeline */
-  .tl{position:relative;padding-left:22px;}
-  .tl::before{content:"";position:absolute;left:4px;top:8px;bottom:10px;width:1px;background:var(--line);}
-  .job{position:relative;margin-bottom:30px;}
-  .job:last-child{margin-bottom:0;}
-  .job::before{
-    content:"";position:absolute;left:-22px;top:7px;width:9px;height:9px;border-radius:50%;
-    background:#fff;border:1.5px solid var(--accent);
-  }
-  .job-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;}
-  .job-title{font-size:15.5px;font-weight:600;letter-spacing:-.01em;}
-  .job-org{color:var(--muted);font-weight:400;}
-  .job-date{font-size:12.5px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums;}
-  .job-sub{font-size:13px;color:var(--muted);margin-top:3px;}
-  ul.pts{margin:11px 0 0;padding:0;list-style:none;}
-  ul.pts li{position:relative;padding-left:15px;font-size:14px;color:#333b43;margin-bottom:6px;}
-  ul.pts li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:1px;background:#b9c0c7;}
-  ul.pts li:last-child{margin-bottom:0;}
+  .tl{position:relative;padding-left:20px;}
+  .tl::before{content:"";position:absolute;left:3px;top:10px;bottom:12px;width:1px;background:var(--line);}
+  .job{position:relative;padding-bottom:24px;}
+  .job:last-child{padding-bottom:0;}
+  .job::before{content:"";position:absolute;left:-20px;top:9px;width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid var(--accent);}
+  .job-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .job-title{font-size:14.5px;font-weight:600;letter-spacing:.01em;}
+  .job-org{color:var(--muted);font-weight:400;font-size:13px;}
+  .job-date{font-size:11.5px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .job-sub{font-size:12px;color:var(--faint);margin-top:2px;}
+  .job ul{margin:9px 0 0;padding:0;list-style:none;}
+  .job li{position:relative;padding-left:14px;font-size:13.5px;color:#3B4A56;margin-bottom:5px;line-height:1.75;}
+  .job li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:#C6D5E0;}
+  .job li:last-child{margin-bottom:0;}
   b.k{font-weight:600;color:var(--ink);}
 
-  /* project cards */
-  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
-  .card{
-    border:1px solid var(--line);border-radius:10px;padding:18px 20px;
-    transition:border-color .18s ease,transform .18s ease;
-  }
-  .card:hover{border-color:#c8d2da;transform:translateY(-1px);}
-  .card h3{margin:0;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;}
-  .card .kicker{font-size:11.5px;color:var(--faint);margin-top:3px;}
-  .card p{margin:10px 0 0;font-size:13.5px;color:#3a434c;}
-  .card .tag{
-    display:inline-block;margin-top:12px;font-size:11px;color:var(--accent);
-    background:var(--accent-soft);border-radius:4px;padding:3px 8px;
-  }
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .2s ease,transform .2s ease;}
+  .card:hover{border-color:#CFE0ED;transform:translateY(-2px);}
+  .card h3{margin:0;font-size:14px;font-weight:600;line-height:1.5;}
+  .card .kicker{font-size:11px;color:var(--faint);margin-top:3px;}
+  .card p{margin:9px 0 0;font-size:13px;color:#3B4A56;line-height:1.75;}
 
-  /* aside */
-  aside .block{margin-bottom:34px;}
-  aside h3{
-    margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--faint);
-  }
-  .edu-item{margin-bottom:16px;}
-  .edu-item:last-child{margin-bottom:0;}
-  .edu-item .school{font-size:14px;font-weight:600;}
-  .edu-item .deg{font-size:13.5px;color:var(--muted);margin-top:2px;}
-  .edu-item .yr{font-size:12px;color:var(--faint);margin-top:2px;}
-  .skill-group{margin-bottom:14px;}
-  .skill-group:last-child{margin-bottom:0;}
-  .skill-group .label{font-size:12px;color:var(--faint);margin-bottom:5px;}
-  .skill-group .items{font-size:13.5px;color:#333b43;}
-  .list-plain{margin:0;padding:0;list-style:none;font-size:13.5px;color:#333b43;}
-  .list-plain li{padding:5px 0;border-bottom:1px solid var(--line-soft);}
-  .list-plain li:last-child{border-bottom:0;}
-  .list-plain .yr{color:var(--faint);font-size:12px;}
-  .interests{font-size:13.5px;color:var(--muted);line-height:1.9;}
+  footer{border-top:1px solid var(--line);margin-top:8px;padding:26px 0 52px;}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--faint);}
+  .btn{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:12px;color:var(--muted);background:none;cursor:pointer;font-family:inherit;transition:border-color .2s,color .2s;}
+  .btn:hover{border-color:var(--accent);color:var(--accent-deep);}
 
-  /* footer */
-  footer{border-top:1px solid var(--line);margin-top:8px;padding:30px 0 56px;}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--faint);}
-  .foot-links{display:flex;gap:18px;}
-  .btn{
-    display:inline-block;border:1px solid var(--line);border-radius:7px;padding:7px 14px;
-    font-size:12.5px;color:var(--muted);cursor:pointer;background:none;font-family:inherit;
-    transition:border-color .18s ease,color .18s ease;
+  @media (prefers-reduced-motion:no-preference){
+    .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1);}
+    .reveal.in{opacity:1;transform:none;}
+    .reveal.in .bars i{animation:growY .8s cubic-bezier(.2,.8,.2,1) both;}
+    .reveal.in .bars i:nth-child(1){animation-delay:.05s}
+    .reveal.in .bars i:nth-child(2){animation-delay:.12s}
+    .reveal.in .bars i:nth-child(3){animation-delay:.19s}
+    .reveal.in .bars i:nth-child(4){animation-delay:.26s}
+    .reveal.in .bars i:nth-child(5){animation-delay:.33s}
+    .reveal.in .bars i:nth-child(6){animation-delay:.40s}
+    .reveal.in .dots i{animation:fadeIn .45s ease both;}
+    .reveal.in .dots i:nth-child(1){animation-delay:.10s}
+    .reveal.in .dots i:nth-child(2){animation-delay:.16s}
+    .reveal.in .dots i:nth-child(3){animation-delay:.22s}
+    .reveal.in .dots i:nth-child(4){animation-delay:.28s}
+    .reveal.in .dots i:nth-child(5){animation-delay:.34s}
+    .reveal.in .dots i:nth-child(6){animation-delay:.40s}
+    .reveal.in .dots i:nth-child(7){animation-delay:.46s}
+    .reveal.in .dots i:nth-child(8){animation-delay:.52s}
+    .reveal.in .dots i:nth-child(9){animation-delay:.58s}
+    .reveal.in .dots i:nth-child(10){animation-delay:.64s}
+    .reveal.in .segs i{animation:growX .9s cubic-bezier(.2,.8,.2,1) .2s both;}
+    .reveal.in .flow .step{animation:fadeIn .5s ease both;}
+    .reveal.in .flow .step:nth-child(1){animation-delay:.10s}
+    .reveal.in .flow .step:nth-child(3){animation-delay:.26s}
+    .reveal.in .flow .step:nth-child(5){animation-delay:.42s}
+    .reveal.in .flow .step:nth-child(7){animation-delay:.58s}
+    .reveal.in .flow .step:nth-child(9){animation-delay:.74s}
+    .reveal.in .flow .arrow{animation:fadeIn .5s ease both;}
+    .reveal.in .flow .arrow:nth-child(2){animation-delay:.18s}
+    .reveal.in .flow .arrow:nth-child(4){animation-delay:.34s}
+    .reveal.in .flow .arrow:nth-child(6){animation-delay:.50s}
+    .reveal.in .flow .arrow:nth-child(8){animation-delay:.66s}
   }
-  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  @keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-  @media (max-width:880px){
-    .hero{padding:44px 0 36px;}
-    .hero-grid{grid-template-columns:minmax(0,1fr) 128px;gap:24px;}
-    h1{font-size:34px;}
-    .photo{width:128px;height:128px;}
-    .body-grid{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px;}
+  @media (max-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr);}
+    .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-content:start;border-right:0;border-bottom:1px solid var(--line);padding:32px 28px 28px;}
+    .side-inner{grid-column:1 / -1;}
+    .side-block{margin-top:22px;}
+    .main{padding:32px 28px 48px;}
+    .side .portrait{max-width:150px;}
+    .side-inner{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;}
+    .side-inner .side-block{margin-top:0;}
+    .metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
     .cards{grid-template-columns:minmax(0,1fr);}
     .nav{display:none;}
   }
   @media (max-width:560px){
     .wrap{padding:0 18px;}
-    .hero-grid{grid-template-columns:minmax(0,1fr);}
-    .photo{width:112px;height:112px;margin-top:24px;}
-    h1{font-size:30px;}
+    .side{padding:26px 18px 24px;column-gap:18px;}
+    .side-inner{grid-template-columns:minmax(0,1fr);}
+    .side .portrait{max-width:120px;}
+    .metrics{grid-template-columns:minmax(0,1fr);}
+    .flow .step .box{font-size:11px;padding:7px 2px;}
+    .flow .arrow{width:9px;}
   }
 
   @media print{
     .topbar,.btn{display:none;}
-    body{font-size:11pt;}
-    .hero{padding:0 0 24px;}
-    .body-grid{display:block;padding-top:20px;}
-    section{break-inside:avoid;margin-bottom:24px;}
-    .card{break-inside:avoid;}
-    a{border:0;}
+    body{font-size:10.5pt;}
+    .layout{display:block;}
+    .side{position:static;max-height:none;border:0;padding:0;background:none;}
+    .side-inner{display:block;}
+    .main{padding:20px 0 0;}
+    .sec{break-inside:avoid;}
+    .card,.metric{break-inside:avoid;}
+    .reveal{opacity:1 !important;transform:none !important;}
   }
 </style>
 </head>
@@ -178,262 +218,304 @@
 
 <div class="topbar">
   <div class="wrap">
-    <div class="brand">Chloe Chan</div>
+    <div class="brand">杜昕悦</div>
     <nav class="nav">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="mailto:chloe.chan.marketing@hku.com">Contact</a>
+      <a href="#profile">概览</a>
+      <a href="#experience">实习经历</a>
+      <a href="#research">研究经历</a>
+      <a href="#activities">活动与志愿</a>
+      <a href="#contact">联系</a>
     </nav>
   </div>
 </div>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Chloe Chan</h1>
-      <p class="role">MSc in Marketing Candidate<span>·</span>Digital Marketing<span>·</span>Consumer Insights<span>·</span>Brand Strategy</p>
-      <p class="lede">Marketing postgraduate trained at The University of Hong Kong and The Hong Kong University of Science and Technology. I move between analytics and storytelling — survey design, dashboards and social listening on one side; bilingual copy, short-form video and photography on the other.</p>
-      <div class="contact">
-        <a href="mailto:chloe.chan.marketing@hku.com">chloe.chan.marketing@hku.com</a>
-        <a href="https://linkedin.com/in/chloe-chan-marketing-demo">linkedin.com/in/chloe-chan-marketing-demo</a>
-        <span>Hong Kong SAR</span>
-        <span>+852 5123 4567</span>
+<div class="layout">
+
+  <aside class="side">
+    <div class="side-inner">
+      <div>
+        <img class="portrait" src="photo.jpg" alt="杜昕悦 证件照" width="210" height="262">
+      </div>
+      <div>
+        <h1 class="name">杜昕悦</h1>
+        <p class="tagline">人力资源管理 · 项目管理<br>采购与合规 · 市场调研</p>
+        <div class="chips">
+          <span class="chip">甲等荣誉毕业</span>
+          <span class="chip">GPA 3.84 / 4.0</span>
+          <span class="chip">HKU 硕士 2026</span>
+        </div>
       </div>
     </div>
-    <div>
-      <img class="photo" src="photo.jpg" alt="Portrait of Chloe Chan" width="176" height="176">
-    </div>
-  </div>
-</header>
 
-<main class="wrap">
-  <div class="body-grid">
-
-    <div class="main-col">
-
-      <section id="experience">
-        <div class="sec-head">
-          <span class="sec-num">01</span>
-          <h2>Experience</h2>
-          <span class="sec-rule"></span>
-        </div>
-
-        <div class="tl">
-          <article class="job">
-            <div class="job-top">
-              <div class="job-title">Marketing Intern <span class="job-org">— L'Oréal Hong Kong</span></div>
-              <div class="job-date">Jun – Aug 2025</div>
-            </div>
-            <div class="job-sub">Consumer Products Division · Hong Kong SAR</div>
-            <ul class="pts">
-              <li>Supported integrated campaigns across Instagram, YouTube, TikTok and retail channels; analysed weekly sales and media performance from <b class="k">80+ retail locations</b>.</li>
-              <li>Coordinated product seeding with <b class="k">35 micro-influencers</b> and tracked reach, engagement and earned content.</li>
-              <li>Helped deliver a product launch that generated <b class="k">1.2M social impressions</b> and exceeded its engagement target by <b class="k">24%</b>.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-top">
-              <div class="job-title">Digital Marketing Intern <span class="job-org">— HSBC Hong Kong</span></div>
-              <div class="job-date">Jun – Aug 2024</div>
-            </div>
-            <div class="job-sub">Wealth and Personal Banking · Hong Kong SAR</div>
-            <ul class="pts">
-              <li>Built weekly dashboards covering impressions, click-through rates, conversion rates and cost per acquisition for youth acquisition campaigns.</li>
-              <li>Supported A/B tests on email subject lines and landing-page calls to action; the winning email lifted open rate by <b class="k">11%</b> and click-through by <b class="k">7%</b>.</li>
-              <li>Analysed <b class="k">1,500+ survey responses</b> and summarised customer pain points for the digital product team.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-top">
-              <div class="job-title">Account Management Intern <span class="job-org">— Ogilvy Hong Kong</span></div>
-              <div class="job-date">Jun – Aug 2023</div>
-            </div>
-            <div class="job-sub">Consumer and hospitality clients · Hong Kong SAR</div>
-            <ul class="pts">
-              <li>Prepared competitor reviews, audience profiles, creative briefs and post-campaign reports.</li>
-              <li>Monitored online conversations and translated cultural trends into weekly social-listening summaries.</li>
-              <li>Presented a Gen Z content proposal; two recommended formats were incorporated into the final campaign plan.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-top">
-              <div class="job-title">Social Media &amp; Community Assistant <span class="job-org">— Harbour &amp; Pine Coffee</span></div>
-              <div class="job-date">Sep 2022 – May 2023</div>
-            </div>
-            <div class="job-sub">Part-time · Hong Kong SAR</div>
-            <ul class="pts">
-              <li>Planned bilingual Instagram and Xiaohongshu content, growing Instagram followers from <b class="k">2,800 to 4,600</b> in eight months.</li>
-              <li>Launched a user-generated-content campaign that attracted <b class="k">170+ customer posts</b> and organised two community events for 120+ participants.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="projects">
-        <div class="sec-head">
-          <span class="sec-num">02</span>
-          <h2>Selected projects</h2>
-          <span class="sec-rule"></span>
-        </div>
-
-        <div class="cards">
-          <div class="card">
-            <h3>Hong Kong Sustainable Fashion Consumer Study</h3>
-            <div class="kicker">Team lead · HKU Marketing Analytics Project · 2026</div>
-            <p>Designed a bilingual survey with 420 valid responses and ran factor, cluster and regression analysis in SPSS. Identified four consumer segments and recommended differentiated messages, channels and offers.</p>
-            <span class="tag">SPSS · segmentation</span>
-          </div>
-
-          <div class="card">
-            <h3>&ldquo;Hidden Hong Kong&rdquo; Content Campaign</h3>
-            <div class="kicker">Personal creative project · 2023 – present</div>
-            <p>Built a bilingual neighbourhood and street-photography account to 6,800+ organic followers, producing 90+ short videos and photo stories about the city's quieter corners.</p>
-            <span class="tag">Photography · short-form video</span>
-          </div>
-
-          <div class="card">
-            <h3>Gen Z Beauty Trends Dashboard</h3>
-            <div class="kicker">Independent analytics project · 2025</div>
-            <p>Cleaned publicly available social engagement data and built a Tableau dashboard comparing beauty topics, formats and engagement patterns, then translated it into a three-month content strategy.</p>
-            <span class="tag">Tableau · social data</span>
-          </div>
-
-          <div class="card">
-            <h3>Sustainable Fashion Start-up Consultancy</h3>
-            <div class="kicker">Course consulting project · HKU Business School · 2025</div>
-            <p>Segmented Gen Z customers for a sustainable fashion start-up and proposed a creator-led campaign projected to reduce acquisition cost by 18%.</p>
-            <span class="tag">Gen Z · campaign design</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="leadership">
-        <div class="sec-head">
-          <span class="sec-num">03</span>
-          <h2>Leadership &amp; community</h2>
-          <span class="sec-rule"></span>
-        </div>
-
-        <div class="tl">
-          <article class="job">
-            <div class="job-top">
-              <div class="job-title">Vice President, External Relations <span class="job-org">— HKU Marketing Society</span></div>
-              <div class="job-date">2025 – 2026</div>
-            </div>
-            <ul class="pts">
-              <li>Led a six-member team, developed industry partnerships and delivered four events attended by <b class="k">300+ students</b>.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-top">
-              <div class="job-title">Volunteer Communications Assistant <span class="job-org">— InspiringHK Sports Foundation</span></div>
-              <div class="job-date">2024 – present</div>
-            </div>
-            <ul class="pts">
-              <li>Photographs community programmes and creates bilingual participant stories and social media content.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-top">
-              <div class="job-title">Marketing Officer <span class="job-org">— HKUST Business Students' Union</span></div>
-              <div class="job-date">2022 – 2023</div>
-            </div>
-            <ul class="pts">
-              <li>Managed campaign materials for student events and career workshops, helping increase registrations by <b class="k">30%</b>.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-top">
-              <div class="job-title">Project Member <span class="job-org">— Enactus HKUST</span></div>
-              <div class="job-date">2021 – 2022</div>
-            </div>
-            <ul class="pts">
-              <li>Created Cantonese social media guides and introductory digital-marketing workshops for neighbourhood retailers.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
+    <div class="side-block">
+      <div class="side-title">教育背景</div>
+      <div class="edu">
+        <div class="school">香港大学</div>
+        <div class="deg">市场营销理学硕士</div>
+        <div class="meta">2026.09 – 2027.08（预期）</div>
+      </div>
+      <div class="edu">
+        <div class="school">澳门科技大学</div>
+        <div class="deg">商学学士 · 甲等荣誉毕业</div>
+        <div class="meta">2022.09 – 2026.08 · GPA 3.84/4.0</div>
+      </div>
     </div>
 
-    <aside>
-      <div class="block" id="education">
-        <h3>Education</h3>
-        <div class="edu-item">
-          <div class="school">The University of Hong Kong</div>
-          <div class="deg">MSc in Marketing, HKU Business School</div>
-          <div class="yr">Sep 2025 – Aug 2026 (expected) · Hong Kong SAR</div>
-          <div class="deg" style="font-size:13px;margin-top:6px;">Focus: digital marketing, consumer insights, marketing analytics, CRM and brand management. MSc Entrance Scholarship.</div>
-        </div>
-        <div class="edu-item">
-          <div class="school">The Hong Kong University of Science and Technology</div>
-          <div class="deg">BBA in Management, minor in Marketing</div>
-          <div class="yr">Sep 2021 – Jun 2025 · CGA 3.65 / 4.30</div>
-          <div class="deg" style="font-size:13px;margin-top:6px;">Dean's List 2022–23 and 2023–24. Exchange at Copenhagen Business School, Jan–May 2024.</div>
-        </div>
-      </div>
-
-      <div class="block" id="skills">
-        <h3>Skills</h3>
-        <div class="skill-group">
-          <div class="label">Marketing &amp; analytics</div>
-          <div class="items">Campaign planning · CRM · GA4 · Excel · Power BI · Tableau · SPSS · SQL</div>
-        </div>
-        <div class="skill-group">
-          <div class="label">Creative &amp; research</div>
-          <div class="items">Canva · Figma · Photoshop · Qualtrics · social listening · photography · short-form video</div>
-        </div>
-        <div class="skill-group">
-          <div class="label">Languages</div>
-          <div class="items">Cantonese (native) · English (professional) · Mandarin (professional)</div>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>Certifications</h3>
-        <ul class="list-plain">
-          <li>Google Analytics Certification <span class="yr">· 2025</span></li>
-          <li>Meta Certified Digital Marketing Associate <span class="yr">· 2025</span></li>
-          <li>HubSpot Content Marketing <span class="yr">· 2024</span></li>
-        </ul>
-      </div>
-
-      <div class="block">
-        <h3>Awards</h3>
-        <ul class="list-plain">
-          <li>HKU Business School MSc Entrance Scholarship <span class="yr">· 2025</span></li>
-          <li>HKUST Marketing Case Competition, first runner-up <span class="yr">· 2024</span></li>
-          <li>HKUST Dean's List <span class="yr">· 2022–24</span></li>
-        </ul>
-      </div>
-
-      <div class="block">
-        <h3>Interests</h3>
-        <div class="interests">Street photography · trail running · specialty coffee · sustainable fashion · travel journaling · independent bookstores</div>
-      </div>
-    </aside>
-
-  </div>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div>Chloe Chan · Hong Kong SAR</div>
-    <div class="foot-links">
-      <a href="mailto:chloe.chan.marketing@hku.com">Email</a>
-      <a href="https://linkedin.com/in/chloe-chan-marketing-demo">LinkedIn</a>
-      <button class="btn" onclick="window.print()">Print / save as PDF</button>
+    <div class="side-block">
+      <div class="side-title">主修课程</div>
+      <div class="plain">人力资源管理<span class="dot-sep">·</span>市场营销<span class="dot-sep">·</span>品牌管理<span class="dot-sep">·</span>财务学原理<span class="dot-sep">·</span>项目管理</div>
     </div>
-  </div>
-</footer>
+
+    <div class="side-block">
+      <div class="side-title">技能与证书</div>
+      <div class="plain">
+        D 级注册运营风险管理师（2023）<br>
+        Office 三件套（Word / Excel / PPT）<br>
+        中文（母语）· 英语 IELTS 6.5
+      </div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-title">荣誉奖项</div>
+      <div class="plain">
+        院长荣誉榜（每学年）<br>
+        院长奖学金 · 南光教育奖学金<br>
+        二等荣誉穗带
+      </div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-title">兴趣</div>
+      <div class="plain">绘画（漫画七级）· 舞蹈（中国舞八级）· 摄影 · 写作</div>
+    </div>
+
+    <div class="side-block" id="contact">
+      <div class="side-title">联系</div>
+      <div class="contact-line"><a href="mailto:798317528@qq.com">798317528@qq.com</a></div>
+      <div class="contact-line" style="margin-top:4px;color:var(--faint);font-size:12px;">现居 澳门 / 珠海</div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="sec reveal" id="profile">
+      <div class="sec-head">
+        <span class="idx">01</span>
+        <h2>概览</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">物料采购</div>
+          <div class="value">500<span class="unit">+ 笔</span></div>
+          <div class="segs">
+            <i class="a"></i><i class="b"></i>
+          </div>
+          <div class="seg-legend"><span>物料采购 500+</span><span>购销合同 60+</span></div>
+        </div>
+
+        <div class="metric">
+          <div class="label">调研成功率</div>
+          <div class="value">86.48<span class="unit">%</span></div>
+          <div class="dots">
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+          </div>
+          <div class="caption">3243 户家庭抽样 · 首轮干预</div>
+        </div>
+
+        <div class="metric">
+          <div class="label">客户档案整理</div>
+          <div class="value">100<span class="unit">+ 份</span></div>
+          <div class="segs">
+            <i class="a" style="flex:10"></i><i class="b" style="flex:5"></i>
+          </div>
+          <div class="seg-legend"><span>客户档案 100+</span><span>资质审核 50+</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head">
+        <span class="idx">02</span>
+        <h2>工作方法</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="flow">
+        <div class="step"><div class="box">需求</div></div>
+        <div class="arrow">›</div>
+        <div class="step"><div class="box">请款</div></div>
+        <div class="arrow">›</div>
+        <div class="step"><div class="box">采购</div></div>
+        <div class="arrow">›</div>
+        <div class="step"><div class="box">开票</div></div>
+        <div class="arrow">›</div>
+        <div class="step"><div class="box">对账归档</div></div>
+      </div>
+      <div class="flow-note">在优必选科技独立跑通的全流程，500+ 笔物料均按此闭环，无遗漏、无挂账。</div>
+    </section>
+
+    <section class="sec reveal" id="experience">
+      <div class="sec-head">
+        <span class="idx">03</span>
+        <h2>实习经历</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="tl">
+        <article class="job">
+          <div class="job-top">
+            <div class="job-title">优必选科技股份有限公司 <span class="job-org">· 项目部</span></div>
+            <div class="job-date">2026.01 – 2026.06</div>
+          </div>
+          <div class="job-sub">深圳，中国</div>
+          <ul>
+            <li><b class="k">散料采购报销全流程</b>：对接技术人员需求，负责请款、散料采购、开票、对账冲销及归档全流程，累计完成 <b class="k">500+ 笔</b>物料采购，保障项目物料供应的高效运转。</li>
+            <li><b class="k">供应商购销合同处理</b>：基于供应商及项目部需求，撰写处理 <b class="k">60+ 份</b>购销合同，协同公司法务完成供应商资质审核与合同审批，确保合规性与履约安全，所有合同均顺利签署落地。</li>
+            <li><b class="k">部门行政工作</b>：作为部门对接人对接人资部门，完成新员工入职、福利统计发放等工作。</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <div class="job-title">中航通飞华南飞机工业有限公司 <span class="job-org">· 人力资源部</span></div>
+            <div class="job-date">2025.06 – 2025.08</div>
+          </div>
+          <div class="job-sub">珠海，中国</div>
+          <ul>
+            <li><b class="k">人事统筹</b>：协助 <b class="k">60+ 名</b>新员工完成入职流程，通过高效沟通缩短入职衔接周期；梳理并处理 <b class="k">400+ 份</b>高管培训记录，为人才发展体系搭建提供数据支撑。</li>
+            <li><b class="k">活动运营</b>：参与为期三天的晋升评估活动，统筹场地、物料、分工等全流程，为 <b class="k">87 名</b>工程师提供评估支持；后期结合评估结果参与制定人才管理流程，助力人才梯队建设。</li>
+            <li><b class="k">品牌推广</b>：接待北京航空航天大学研究代表团等，撰写相关新闻稿以提升公司公众形象，助力雇主品牌建设。</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <div class="job-title">财通证券有限公司江西分公司 <span class="job-org">· 业务中心 / 运维中心</span></div>
+            <div class="job-date">2024.06 – 2024.08</div>
+          </div>
+          <div class="job-sub">南昌，中国</div>
+          <ul>
+            <li><b class="k">合规营销支持</b>：协助开展 <b class="k">3 场</b>反洗钱合规培训，负责培训材料整理与参会人员通知，提升团队对「合规营销」的认知。</li>
+            <li><b class="k">客户管理</b>：按客户资产规模、交易频率、风险偏好等维度梳理 <b class="k">100+ 份</b>客户档案；审核 <b class="k">50+ 名</b>新客户资质。</li>
+            <li><b class="k">人事数据</b>：撰写 <b class="k">15 次</b>公司会议纪要，提炼核心决策与执行要点；按部门、职级维度搭建员工信息动态管理表，为人力配置与团队优化提供数据参考。</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <div class="job-title">科瑞智能技术有限公司 <span class="job-org">· 市场部</span></div>
+            <div class="job-date">2023.06 – 2023.09</div>
+          </div>
+          <div class="job-sub">南昌，中国</div>
+          <ul>
+            <li><b class="k">营销活动落地</b>：参与技术产品推广活动的执行。</li>
+            <li><b class="k">市场分析</b>：通过行业报告、竞品调研、客户访谈等方式，收集市场规模、产品价格、用户需求等维度数据，完成初步分析。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="research">
+      <div class="sec-head">
+        <span class="idx">04</span>
+        <h2>研究经历</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="card" style="border-color:var(--line);">
+        <h3>中国教育财政科学研究所（北京大学）· 调研员</h3>
+        <div class="kicker">《农村家庭学校协同育人机制研究》· 2024.02.20 – 2024.03.24</div>
+        <p>作为技术组轮值负责人参与项目初步研究，协助完成首轮干预工作，抽样覆盖 <b class="k">3243 户</b>家庭，整体成功率达 <b class="k">86.48%</b>。对接研究助理、各组调研员、SIM 卡经销商等 3 类角色，处理物流延误、数据反馈不及时等突发问题 10+ 起；处理逾 50 笔报销事宜，以 100% 准确率追踪项目收支；监督 30 余张电话调查专用卡的物流运作，每日开展数据审查并在总结会议上作为代表发言。</p>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="activities">
+      <div class="sec-head">
+        <span class="idx">05</span>
+        <h2>活动与志愿</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>第十五届全国运动会 · 澳门赛区志愿者</h3>
+          <div class="kicker">2025.11 – 2025.12</div>
+          <p>参与澳门赛区赛事志愿服务。</p>
+        </div>
+
+        <div class="card">
+          <h3>欧莱雅校园创新策划大赛 · 成员</h3>
+          <div class="kicker">2024.02 – 2024.03</div>
+          <p>开展 100+ 份护发市场用户调研，识别「多功能（防脱 + 修护）、便携装」等未满足需求，主导创新型护发产品概念设计；制定线上线下双渠道营销策略并完成演示文稿与宣传视频。</p>
+        </div>
+
+        <div class="card">
+          <h3>博雅学院学生会 · 策划部干事</h3>
+          <div class="kicker">澳门科技大学 · 2023.09 – 至今</div>
+          <p>起草商业相关活动方案提案（如 ACCA 宣讲会），明确目标、时间表与实施计划；统筹后勤保障与信息沟通，助力多项学生主导项目落地。</p>
+        </div>
+
+        <div class="card">
+          <h3>中国企业家论坛山西创新年会 · 秘书组成员</h3>
+          <div class="kicker">2023.06 · 志愿者</div>
+          <p>独立对接五位企业家，定制全流程专属接待方案；协助安排日程、场地引导及现场支持。</p>
+        </div>
+
+        <div class="card">
+          <h3>对外汉语支教（线上）· 志愿者</h3>
+          <div class="kicker">2022.07 – 2022.08</div>
+          <p>与讲师沟通准备教案，策划课堂互动活动，吸引印尼学生参与；课后反馈学生学习进展，协助复盘。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap" style="padding:0;">
+        <div class="foot">
+          <div>杜昕悦 · 澳门 / 珠海 · 2026</div>
+          <div style="display:flex;gap:16px;align-items:center;">
+            <a href="mailto:798317528@qq.com">798317528@qq.com</a>
+            <button class="btn" onclick="window.print()">打印 / 存为 PDF</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  if (!els.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showAll(){ els.forEach(function(el){ el.classList.add('in'); }); }
+  if (reduce) { showAll(); return; }
+
+  function check(){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    els.forEach(function(el){
+      if (el.classList.contains('in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 0) el.classList.add('in');
+    });
+  }
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ check(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', check);
+  check();
+  setTimeout(check, 250);
+  setTimeout(function(){ if (!document.querySelector('.reveal.in')) showAll(); }, 2000);
+})();
+</script>
 
 </body>
 </html>

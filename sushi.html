@@ -314,7 +314,7 @@
   var OVER_HOLD = 1.2;       // 越线持续多久判定失败
   var FALL_STEP = 4;         // 下落检测步进（px）
 
-  var INK = '#4A3728';
+  var INK = '#241C17';
 
   /* 难度：下落速度 px/s + 出场食材池 */
   var DIFF = {
@@ -341,383 +341,374 @@
   var PLATTER_BONUS = 600;
 
   /* =========================================================
-     画食材（扁平粉彩 + 粗描边 + 小表情）
+     画食材：寿司郎风「趴姿」吉祥物
+     圆角方身体 + 粗黑描边 + 背上盖一片寿司料 + 左前方小脸
      ========================================================= */
+  var BODY_A = 1.04, BODY_B = 0.94, BODY_CY = -0.04, BODY_P = 2.35;
+
+  function lw(r) { return Math.max(1.6, Math.min(4.2, r * 0.10)); }
+
+  function rrect(ctx, x0, y0, x1, y1, k) {
+    ctx.beginPath();
+    ctx.moveTo(x0 + k, y0);
+    ctx.lineTo(x1 - k, y0);
+    ctx.quadraticCurveTo(x1, y0, x1, y0 + k);
+    ctx.lineTo(x1, y1 - k);
+    ctx.quadraticCurveTo(x1, y1, x1 - k, y1);
+    ctx.lineTo(x0 + k, y1);
+    ctx.quadraticCurveTo(x0, y1, x0, y1 - k);
+    ctx.lineTo(x0, y0 + k);
+    ctx.quadraticCurveTo(x0, y0, x0 + k, y0);
+    ctx.closePath();
+  }
+
+  /* 身体：超椭圆（圆角方块），像一只趴着的毛绒 */
+  function bodyPath(ctx, r) {
+    var a = BODY_A * r, b = BODY_B * r, cy = BODY_CY * r;
+    var e = 2 / BODY_P;
+    var N = 46;
+    ctx.beginPath();
+    for (var i = 0; i <= N; i++) {
+      var th = i / N * TAU;
+      var ct = Math.cos(th), st = Math.sin(th);
+      var x = (ct < 0 ? -1 : 1) * Math.pow(Math.abs(ct), e) * a;
+      var y = (st < 0 ? -1 : 1) * Math.pow(Math.abs(st), e) * b + cy;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function bodyTopY(r, x) {
+    var a = BODY_A * r * 1.008, b = BODY_B * r * 1.012;
+    var t = Math.min(1, Math.abs(x) / a);
+    return BODY_CY * r - b * Math.pow(1 - Math.pow(t, BODY_P), 1 / BODY_P);
+  }
+
+  function bodyFill(ctx, r, fill) {
+    bodyPath(ctx, r);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = lw(r);
+    ctx.stroke();
+  }
+
+  function bodyStroke(ctx, r) {
+    bodyPath(ctx, r);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = lw(r);
+    ctx.stroke();
+  }
+
+  function bodyClip(ctx, r) { bodyPath(ctx, r); ctx.clip(); }
+
+  /* 背上的寿司料：上沿贴着身体轮廓，下沿略微下垂 */
+  function netaPath(ctx, r, x0, x1, yBot, bulge) {
+    var xa = (x0 === undefined ? -0.60 : x0) * r;
+    var xb = (x1 === undefined ? 0.78 : x1) * r;
+    var yb = (yBot === undefined ? -0.16 : yBot) * r;
+    var bg = (bulge === undefined ? 0.12 : bulge) * r;
+
+    var N = 20, i;
+    var rc = Math.min(0.15 * r, Math.max(0.05 * r, (yb - bodyTopY(r, xb)) * 0.45));
+
+    ctx.beginPath();
+    for (i = 0; i <= N; i++) {
+      var x = xa + (xb - xa) * (i / N);
+      var y = bodyTopY(r, x);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    /* 右下圆角 */
+    ctx.quadraticCurveTo(xb + 0.02 * r, yb, xb - rc, yb + 0.03 * r);
+
+    /* 下沿：中间略微下垂 */
+    var M = 14;
+    for (i = M - 1; i >= 1; i--) {
+      var u = i / M;
+      var x2 = xa + rc + (xb - xa - rc * 2) * u;
+      ctx.lineTo(x2, yb + Math.sin(u * Math.PI) * bg);
+    }
+
+    /* 左下圆角 */
+    ctx.quadraticCurveTo(xa - 0.02 * r, yb, xa, yb - rc);
+    ctx.closePath();
+  }
+
+  function neta(ctx, r, fill, x0, x1, yBot, bulge) {
+    netaPath(ctx, r, x0, x1, yBot, bulge);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = lw(r) * 0.82;
+    ctx.stroke();
+  }
+
+  /* 小脸：左前方两只点眼 + 小嘴 + 腮红 */
+  function face(ctx, r, blush, eyeCol) {
+    var col = eyeCol || INK;
+    var er = Math.max(1.35, r * 0.072);
+    var ey = r * 0.10;
+
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(-r * 0.64, ey, er, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(-r * 0.36, ey, er, 0, TAU); ctx.fill();
+
+    ctx.strokeStyle = col;
+    ctx.lineWidth = Math.max(1.1, r * 0.05);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(-r * 0.50, r * 0.26, r * 0.115, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+
+    if (blush !== false) {
+      ctx.save();
+      ctx.globalAlpha = 0.42;
+      ctx.fillStyle = blush || '#FF9E90';
+      ctx.beginPath();
+      ctx.ellipse(-r * 0.87, r * 0.25, r * 0.10, r * 0.062, 0, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /* 两只小爪子 */
+  function paws(ctx, r, fill) {
+    var xs = [-0.56, 0.06];
+    ctx.fillStyle = fill;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = lw(r) * 0.6;
+    for (var i = 0; i < 2; i++) {
+      ctx.beginPath();
+      ctx.ellipse(xs[i] * r, r * 0.84, r * 0.145, r * 0.10, 0, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  function noriWrap(ctx, r, y0, h, col) {
+    ctx.save();
+    bodyClip(ctx, r);
+    ctx.fillStyle = col || '#2B2A26';
+    ctx.fillRect(-r * 1.3, r * y0, r * 2.6, r * h);
+    ctx.restore();
+  }
+
   function speckle(ctx, r, n, color, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.fillStyle = color;
     for (var i = 0; i < n; i++) {
       var a = (i * 2.39996) % TAU;
-      var d = r * (0.18 + 0.62 * ((i * 0.618) % 1));
+      var d = r * (0.20 + 0.58 * ((i * 0.618) % 1));
       ctx.beginPath();
-      ctx.ellipse(Math.cos(a) * d, Math.sin(a) * d, r * 0.085, r * 0.055, a, 0, TAU);
+      ctx.ellipse(Math.cos(a) * d, r * 0.02 + Math.sin(a) * d * 0.74, r * 0.075, r * 0.05, a, 0, TAU);
       ctx.fill();
     }
     ctx.restore();
-  }
-
-  function noriBand(ctx, r, halfW, y0, y1) {
-    var w = r * halfW;
-    var rr = Math.min(w * 0.38, (y1 - y0) * 0.3);
-    ctx.beginPath();
-    ctx.moveTo(-w + rr, y0);
-    ctx.lineTo(w - rr, y0);
-    ctx.quadraticCurveTo(w, y0, w, y0 + rr);
-    ctx.lineTo(w, y1 - rr);
-    ctx.quadraticCurveTo(w, y1, w - rr, y1);
-    ctx.lineTo(-w + rr, y1);
-    ctx.quadraticCurveTo(-w, y1, -w, y1 - rr);
-    ctx.lineTo(-w, y0 + rr);
-    ctx.quadraticCurveTo(-w, y0, -w + rr, y0);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = Math.max(1.2, Math.min(2.4, r * 0.045));
-    ctx.stroke();
-  }
-
-  /* 表情：两眼 + 笑口 + 腮红 */
-  function drawFace(ctx, r, fy, blush) {
-    var er = Math.max(1.5, r * 0.085);
-    var ex = r * 0.255;
-
-    ctx.save();
-    ctx.fillStyle = INK;
-    ctx.beginPath();
-    ctx.ellipse(-ex, fy, er * 0.82, er * 1.12, 0, 0, TAU);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(ex, fy, er * 0.82, er * 1.12, 0, 0, TAU);
-    ctx.fill();
-
-    /* 眼里的高光 */
-    ctx.globalAlpha = 0.9;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.arc(-ex + er * 0.24, fy - er * 0.34, er * 0.30, 0, TAU);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(ex + er * 0.24, fy - er * 0.34, er * 0.30, 0, TAU);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-
-    /* 嘴 */
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = Math.max(1.1, r * 0.052);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.arc(0, fy + r * 0.075, r * 0.155, 0.22 * Math.PI, 0.78 * Math.PI);
-    ctx.stroke();
-
-    /* 腮红 */
-    if (blush !== false) {
-      ctx.globalAlpha = 0.5;
-      ctx.fillStyle = blush || '#FFA79A';
-      ctx.beginPath();
-      ctx.ellipse(-r * 0.50, fy + r * 0.155, r * 0.135, r * 0.085, 0, 0, TAU);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(r * 0.50, fy + r * 0.155, r * 0.135, r * 0.085, 0, 0, TAU);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    }
-    ctx.restore();
-  }
-
-  /* 描边工具 */
-  function slabStroke(ctx, r, w) {
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = w || Math.max(1.4, r * 0.058);
-    ctx.lineJoin = 'round';
-    ctx.stroke();
-  }
-
-  /* ---- 通用：米饭团 + 鱼片 ---- */
-  function riceBody(ctx, r, cy, ry) {
-    ctx.beginPath();
-    ctx.ellipse(0, cy, r * 0.88, ry, 0, 0, TAU);
-    ctx.fillStyle = '#FFFDF8';
-    ctx.fill();
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = Math.max(1.3, Math.min(2.6, r * 0.05));
-    ctx.stroke();
-  }
-
-  function fishSlab(ctx, r, color, cy, ry) {
-    ctx.beginPath();
-    ctx.ellipse(0, cy, r * 0.97, ry, -0.04, 0, TAU);
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = Math.max(1.4, Math.min(2.8, r * 0.055));
-    ctx.stroke();
-  }
-
-  function slabClip(ctx, r, cy, ry) {
-    ctx.beginPath();
-    ctx.ellipse(0, cy, r * 0.97, ry, -0.04, 0, TAU);
-    ctx.clip();
   }
 
   /* 1 饭粒 */
   function drawRice(ctx, r) {
-    speckle(ctx, r, 6, '#EBDCC0', 0.85);
-    drawFace(ctx, r, -r * 0.02);
+    bodyFill(ctx, r, '#FFFDF8');
+    ctx.save(); bodyClip(ctx, r);
+    speckle(ctx, r, 7, '#EADCC0', 0.9);
+    ctx.restore();
+    paws(ctx, r, '#FFFDF8');
+    face(ctx, r);
   }
 
   /* 2 饭团 */
   function drawOnigiri(ctx, r) {
-    speckle(ctx, r, 8, '#F0E5D2', 0.7);
-    ctx.fillStyle = '#2E4034';
-    noriBand(ctx, r, 0.58, r * 0.46, r * 1.30);
-    drawFace(ctx, r, -r * 0.18);
+    bodyFill(ctx, r, '#FFFDF8');
+    ctx.save(); bodyClip(ctx, r);
+    speckle(ctx, r, 9, '#F0E5D2', 0.7);
+    ctx.restore();
+    noriWrap(ctx, r, 0.58, 0.58);
+    bodyStroke(ctx, r);
+    paws(ctx, r, '#FFFDF8');
+    face(ctx, r);
   }
 
   /* 3 三文鱼寿司 */
   function drawSalmon(ctx, r) {
-    var cy = -r * 0.20, ry = r * 0.50;
-    riceBody(ctx, r, r * 0.40, r * 0.60);
-    fishSlab(ctx, r, '#F9A98E', cy, ry);
+    bodyFill(ctx, r, '#FFFDF8');
+    paws(ctx, r, '#FFFDF8');
+    neta(ctx, r, '#F7A38A');
 
-    ctx.save();
-    slabClip(ctx, r, cy, ry);
-    ctx.strokeStyle = 'rgba(255,251,246,.92)';
-    ctx.lineWidth = Math.max(1, r * 0.075);
+    ctx.save(); netaPath(ctx, r); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,250,244,.92)';
+    ctx.lineWidth = Math.max(1, r * 0.062);
     ctx.lineCap = 'round';
     for (var i = -1; i <= 1; i++) {
       ctx.beginPath();
-      ctx.moveTo(-r, cy + i * r * 0.26);
-      ctx.quadraticCurveTo(0, cy - r * 0.20 + i * r * 0.26, r, cy + i * r * 0.26);
+      ctx.moveTo(-r * 0.62, r * (-0.66 + i * 0.21));
+      ctx.quadraticCurveTo(r * 0.10, r * (-0.86 + i * 0.21), r * 0.78, r * (-0.60 + i * 0.21));
       ctx.stroke();
     }
     ctx.restore();
 
-    drawFace(ctx, r, r * 0.40);
+    face(ctx, r);
   }
 
   /* 4 炙烤三文鱼 */
   function drawAburi(ctx, r) {
-    var cy = -r * 0.20, ry = r * 0.50;
-    riceBody(ctx, r, r * 0.40, r * 0.60);
-    fishSlab(ctx, r, '#F0875C', cy, ry);
+    bodyFill(ctx, r, '#FFFDF8');
+    paws(ctx, r, '#FFFDF8');
+    neta(ctx, r, '#EE8358');
 
-    ctx.save();
-    slabClip(ctx, r, cy, ry);
-
-    /* 焦痕 */
-    ctx.strokeStyle = 'rgba(118,46,20,.42)';
+    ctx.save(); netaPath(ctx, r); ctx.clip();
+    ctx.strokeStyle = 'rgba(112,44,18,.4)';
     ctx.lineWidth = Math.max(1, r * 0.07);
     ctx.lineCap = 'round';
-    var cs = [-0.46, 0.10, 0.62];
+    var cs = [-0.26, 0.14, 0.52];
     for (var i = 0; i < cs.length; i++) {
-      var bx = r * cs[i], by = cy + r * 0.04;
       ctx.beginPath();
-      ctx.moveTo(bx - r * 0.13, by - r * 0.26);
-      ctx.lineTo(bx + r * 0.13, by + r * 0.24);
+      ctx.moveTo(r * cs[i] - r * 0.11, r * -0.92);
+      ctx.lineTo(r * cs[i] + r * 0.11, r * -0.34);
       ctx.stroke();
     }
-    /* 美乃滋小珠 */
     ctx.fillStyle = 'rgba(255,252,244,.95)';
-    for (var k = 0; k < 5; k++) {
+    for (var k = 0; k < 4; k++) {
       ctx.beginPath();
-      ctx.arc(-r * 0.58 + k * r * 0.29, cy + Math.sin(k * 1.9) * r * 0.15, r * 0.062, 0, TAU);
+      ctx.arc(r * (-0.36 + k * 0.28), r * (-0.78 + (k % 2) * 0.14), r * 0.058, 0, TAU);
       ctx.fill();
     }
     ctx.restore();
 
-    drawFace(ctx, r, r * 0.40);
+    face(ctx, r);
   }
 
   /* 5 玉子烧 */
   function drawTamago(ctx, r) {
-    var cy = -r * 0.22, ry = r * 0.52;
-    riceBody(ctx, r, r * 0.40, r * 0.60);
-    fishSlab(ctx, r, '#FBD97A', cy, ry);
+    bodyFill(ctx, r, '#FFFDF8');
+    paws(ctx, r, '#FFFDF8');
+    neta(ctx, r, '#FBD46E');
 
-    ctx.save();
-    slabClip(ctx, r, cy, ry);
-    ctx.strokeStyle = 'rgba(210,152,44,.38)';
-    ctx.lineWidth = Math.max(1, r * 0.045);
+    ctx.save(); netaPath(ctx, r); ctx.clip();
+    ctx.strokeStyle = 'rgba(206,150,42,.32)';
+    ctx.lineWidth = Math.max(1, r * 0.04);
     for (var i = -1; i <= 1; i++) {
       ctx.beginPath();
-      ctx.moveTo(-r, cy + i * r * 0.23);
-      ctx.lineTo(r, cy + i * r * 0.23);
+      ctx.moveTo(-r * 0.8, r * (-0.72 + i * 0.18));
+      ctx.lineTo(r * 0.9, r * (-0.72 + i * 0.18));
       ctx.stroke();
     }
+    /* 海苔条 */
+    ctx.fillStyle = '#2B2A26';
+    ctx.fillRect(-r, r * -0.34, r * 2, r * 0.14);
     ctx.restore();
 
-    drawFace(ctx, r, r * 0.44, '#FF9E8E');
+    face(ctx, r, '#FF9E8E');
   }
 
   /* 6 甜虾 */
   function drawEbi(ctx, r) {
-    var cy = -r * 0.20, ry = r * 0.50;
-    riceBody(ctx, r, r * 0.40, r * 0.60);
-    fishSlab(ctx, r, '#F9A0A0', cy, ry);
+    bodyFill(ctx, r, '#FFFDF8');
+    paws(ctx, r, '#FFFDF8');
 
-    ctx.save();
-    slabClip(ctx, r, cy, ry);
+    /* 虾尾扇 */
+    ctx.fillStyle = '#EF7E6A';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = lw(r) * 0.6;
+    ctx.beginPath();
+    ctx.moveTo(r * 0.66, r * -0.52);
+    ctx.lineTo(r * 0.99, r * -0.66);
+    ctx.lineTo(r * 0.97, r * -0.26);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    neta(ctx, r, '#F79A9A');
+
+    ctx.save(); netaPath(ctx, r); ctx.clip();
     ctx.strokeStyle = 'rgba(255,252,246,.9)';
-    ctx.lineWidth = Math.max(1, r * 0.07);
+    ctx.lineWidth = Math.max(1, r * 0.06);
     ctx.lineCap = 'round';
     for (var i = -1; i <= 1; i++) {
       ctx.beginPath();
-      ctx.moveTo(-r * 0.70, cy + i * r * 0.24);
-      ctx.quadraticCurveTo(0, cy - r * 0.16 + i * r * 0.24, r * 0.70, cy + i * r * 0.24);
+      ctx.moveTo(-r * 0.58, r * (-0.64 + i * 0.20));
+      ctx.quadraticCurveTo(r * 0.10, r * (-0.84 + i * 0.20), r * 0.74, r * (-0.58 + i * 0.20));
       ctx.stroke();
     }
     ctx.restore();
 
-    drawFace(ctx, r, r * 0.40);
+    face(ctx, r);
   }
 
-  /* 7 海胆军舰 */
+  /* 7 海胆军舰（黑身白眼睛） */
   function drawUni(ctx, r) {
-    /* base 已是海苔深色 */
-    ctx.beginPath();
-    ctx.arc(0, -r * 0.04, r * 0.74, 0, TAU);
-    ctx.fillStyle = '#F7B64C';
-    ctx.fill();
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = Math.max(1.3, Math.min(2.6, r * 0.05));
-    ctx.stroke();
+    bodyFill(ctx, r, '#2B2A26');
+    paws(ctx, r, '#2B2A26');
+    neta(ctx, r, '#F5B03C');
 
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(0, -r * 0.04, r * 0.74, 0, TAU);
-    ctx.clip();
-    ctx.fillStyle = '#E79A2C';
-    for (var i = 0; i < 14; i++) {
-      var a = i * 2.39996;
-      var d = r * 0.12 + (i % 4) * r * 0.14;
+    ctx.save(); netaPath(ctx, r); ctx.clip();
+    ctx.fillStyle = '#E0932A';
+    for (var i = 0; i < 10; i++) {
       ctx.beginPath();
-      ctx.arc(Math.cos(a) * d, -r * 0.04 + Math.sin(a) * d, r * 0.08, 0, TAU);
+      ctx.arc(r * (-0.40 + (i % 5) * 0.24), r * (-0.78 + Math.floor(i / 5) * 0.22), r * 0.06, 0, TAU);
       ctx.fill();
     }
     ctx.restore();
 
-    drawFace(ctx, r, -r * 0.06, '#FF8E6E');
+    face(ctx, r, '#FF7A66', '#FFFDF8');
   }
 
   /* 8 鲔鱼大腹 */
   function drawOtoro(ctx, r) {
-    var cy = -r * 0.20, ry = r * 0.52;
-    riceBody(ctx, r, r * 0.40, r * 0.60);
-    fishSlab(ctx, r, '#E2657C', cy, ry);
+    bodyFill(ctx, r, '#FFFDF8');
+    paws(ctx, r, '#FFFDF8');
+    neta(ctx, r, '#DE5C74');
 
-    ctx.save();
-    slabClip(ctx, r, cy, ry);
-    ctx.strokeStyle = 'rgba(255,240,238,.72)';
-    ctx.lineWidth = Math.max(1, r * 0.065);
+    ctx.save(); netaPath(ctx, r); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,240,238,.68)';
+    ctx.lineWidth = Math.max(1, r * 0.05);
     ctx.lineCap = 'round';
     for (var i = -2; i <= 2; i++) {
       ctx.beginPath();
-      ctx.moveTo(-r, cy + i * r * 0.19);
-      ctx.quadraticCurveTo(0, cy - r * 0.16 + i * r * 0.19, r, cy + i * r * 0.19);
+      ctx.moveTo(-r * 0.66, r * (-0.68 + i * 0.14));
+      ctx.quadraticCurveTo(r * 0.10, r * (-0.84 + i * 0.14), r * 0.76, r * (-0.62 + i * 0.14));
       ctx.stroke();
     }
     ctx.restore();
 
-    drawFace(ctx, r, r * 0.40);
+    face(ctx, r);
   }
 
   /* 9 大拼盘 */
   function drawPlatter(ctx, r) {
-    /* 木盘 */
+    bodyFill(ctx, r, '#E9C48E');
+
+    ctx.save(); bodyClip(ctx, r);
+    bodyPath(ctx, r);
     ctx.beginPath();
-    ctx.arc(0, 0, r * 0.92, 0, TAU);
-    ctx.fillStyle = '#F2D6AC';
+    ctx.ellipse(0, r * 0.04, r * 0.86, r * 0.76, 0, 0, TAU);
+    ctx.fillStyle = '#F6DFBD';
     ctx.fill();
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = Math.max(1.5, Math.min(2.8, r * 0.042));
-    ctx.stroke();
+    ctx.restore();
+    bodyStroke(ctx, r);
 
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 0.74, 0, TAU);
-    ctx.fillStyle = '#E6BE88';
-    ctx.fill();
-
-    ctx.strokeStyle = 'rgba(150,102,58,.24)';
-    ctx.lineWidth = Math.max(1, r * 0.02);
-    for (var i = 1; i <= 2; i++) {
-      ctx.beginPath();
-      ctx.arc(0, 0, r * (0.30 + i * 0.22), 0, TAU);
-      ctx.stroke();
-    }
-
-    /* 盘上三贯 */
     var spots = [
-      [-r * 0.34, -r * 0.44, '#F9A98E'],
-      [ r * 0.34, -r * 0.44, '#E2657C'],
-      [ 0,       -r * 0.16, '#F7B64C']
+      [-0.52, -0.62, '#F7A38A'],
+      [-0.08, -0.70, '#DE5C74'],
+      [ 0.36, -0.58, '#FBD46E']
     ];
     for (var k = 0; k < spots.length; k++) {
       var s = spots[k];
-      /* 米饭 */
-      ctx.beginPath();
-      ctx.ellipse(s[0], s[1] + r * 0.09, r * 0.29, r * 0.15, 0, 0, TAU);
-      ctx.fillStyle = '#FFFDF8';
-      ctx.fill();
-      /* 鱼片 */
-      ctx.beginPath();
-      ctx.ellipse(s[0], s[1] + r * 0.02, r * 0.29, r * 0.13, 0, 0, TAU);
+      rrect(ctx, r * (s[0] - 0.20), r * (s[1] - 0.12), r * (s[0] + 0.20), r * (s[1] + 0.13), r * 0.08);
       ctx.fillStyle = s[2];
       ctx.fill();
       ctx.strokeStyle = INK;
-      ctx.lineWidth = Math.max(1, r * 0.026);
+      ctx.lineWidth = lw(r) * 0.52;
       ctx.stroke();
     }
 
-    drawFace(ctx, r, r * 0.44, '#FF9E8E');
+    paws(ctx, r, '#E9C48E');
+    face(ctx, r, '#FF9E8E');
   }
 
   /* 统一绘制 */
   function drawPiece(ctx, tier, r) {
-    var T = TIERS[tier];
-
-    /* 投影 */
-    ctx.save();
-    ctx.shadowColor = 'rgba(122,86,58,.26)';
-    ctx.shadowBlur = r * 0.26;
-    ctx.shadowOffsetY = r * 0.10;
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, TAU);
-    ctx.fillStyle = T.base;
-    ctx.fill();
-    ctx.restore();
-
-    /* 内部图案 */
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, TAU);
-    ctx.clip();
-    T.draw(ctx, r);
-
-    /* 顶部柔光 */
-    var g = ctx.createRadialGradient(-r * 0.34, -r * 0.44, r * 0.04, 0, 0, r * 1.16);
-    g.addColorStop(0, 'rgba(255,255,255,.42)');
-    g.addColorStop(0.52, 'rgba(255,255,255,0)');
-    g.addColorStop(1, 'rgba(96,62,38,.14)');
-    ctx.fillStyle = g;
-    ctx.fillRect(-r, -r, r * 2, r * 2);
-    ctx.restore();
-
-    /* 粗描边 */
-    ctx.beginPath();
-    ctx.arc(0, 0, r - 0.9, 0, TAU);
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = Math.max(1.7, Math.min(3.2, r * 0.075));
-    ctx.stroke();
-
-    /* 左上小高光 */
-    ctx.save();
-    ctx.globalAlpha = 0.6;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.ellipse(-r * 0.44, -r * 0.56, r * 0.19, r * 0.11, -0.7, 0, TAU);
-    ctx.fill();
-    ctx.restore();
+    TIERS[tier].draw(ctx, r);
   }
 
   /* =========================================================

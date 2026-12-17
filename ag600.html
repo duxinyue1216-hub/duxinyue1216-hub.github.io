@@ -539,20 +539,32 @@ footer p+p{margin-top:8px}
   const el=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;};
 
   /* HERO takeoff */
-  const hp=$('heroPlane'), rf=$('reflect'), spray=$('spray');
+  const hp=$('heroPlane'), rf=$('reflect'), spray=$('spray'), heroSvg=document.querySelector('.hero-scene');
+  const PLANE_W=390*1.3;            // 飞机在场景坐标中的宽度
+  function heroRange(){
+    // preserveAspectRatio="slice"：按当前屏幕算出实际看得到的 viewBox 横向范围（手机竖屏只看到中间一条）
+    const r=heroSvg.getBoundingClientRect();
+    if(!r.width||!r.height) return {L:0,R:1440};
+    const k=Math.max(r.width/1440, r.height/900);
+    const visW=r.width/k;
+    return {L:720-visW/2, R:720+visW/2};
+  }
+  const HR=heroRange();
+  const startX=HR.L-150;                                  // 开场时飞机已经露出一大半，不用等它从画外慢慢飞入
+  const endX=Math.max(HR.L+(HR.R-HR.L)*0.5-PLANE_W/2, startX+120);
   function takeoff(){
-    if(reduce){hp.setAttribute('transform','translate(560 300) scale(1.3)');rf.style.display='none';return;}
-    const dur=8000;let st=null;const drops=[];
+    if(reduce){hp.setAttribute('transform',`translate(${endX} 300) scale(1.3)`);rf.style.display='none';return;}
+    const dur=3600;let st=null;const drops=[];
     function step(t){
       if(!st)st=t;const el_=t-st,p=Math.min(el_/dur,1);
       const e=p<.5? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
-      const x=-520+e*980;
-      const lift=p<.42?0:Math.pow((p-.42)/.58,1.6);
-      const y=420-lift*170, rot=-lift*7+ (p>.9? (p-.9)*40:0);
+      const x=startX+e*(endX-startX);
+      const lift=p<.28?0:Math.pow((p-.28)/.72,1.5);
+      const y=420-lift*165, rot=-lift*7+ (p>.9? (p-.9)*40:0);
       hp.setAttribute('transform',`translate(${x} ${y}) scale(1.3) rotate(${rot} 190 60)`);
-      rf.setAttribute('transform',`translate(${x} ${790+lift*170}) scale(1.3 -0.5)`);
+      rf.setAttribute('transform',`translate(${x} ${790+lift*165}) scale(1.3 -0.5)`);
       rf.setAttribute('opacity',Math.max(0,.18-lift*.3));
-      if(p<.5 && Math.random()<.9){
+      if(p<.42 && Math.random()<.9){
         for(let k=0;k<3;k++){
           const c=el('circle',{cx:x+ (240+Math.random()*60)*1.3,cy:604,r:2+Math.random()*4,fill:'#EEF3F2',opacity:.85});
           spray.appendChild(c);drops.push({c,vx:-2-Math.random()*3,vy:-3-Math.random()*3,life:1});
